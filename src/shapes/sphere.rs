@@ -26,6 +26,7 @@ impl Shape for Sphere {
         }
     }
 
+    #[allow(non_snake_case)]
     fn intersect(&self, ray: &Ray) -> Option<Intersection> {
         // Get a vector pointing to the center of the Sphere from the ray
         let L = self.center - ray.get_point();
@@ -43,7 +44,7 @@ impl Shape for Sphere {
         let d = f32::sqrt(L.dot(L) - (tca * tca));
 
         // Our direction misses the sphere's diameter
-        if(d < 0.0) {
+        if d < 0.0 {
             return None;
         }
 
