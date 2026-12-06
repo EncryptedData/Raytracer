@@ -18,7 +18,11 @@ fn x_axis_ray_into_sphere() {
 
     let result = sphere.intersect(&ray);
     assert!(result.is_some());
-    assert_relative_eq!(RADIUS, result.unwrap().start_pos.x);
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(RADIUS, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
 }
 
 #[test]
@@ -32,7 +36,11 @@ fn y_axis_ray_into_sphere() {
 
     let result = sphere.intersect(&ray);
     assert!(result.is_some());
-    assert_relative_eq!(RADIUS, result.unwrap().start_pos.y);
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(RADIUS, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
 }
 
 #[test]
@@ -46,7 +54,11 @@ fn z_axis_ray_into_sphere() {
 
     let result = sphere.intersect(&ray);
     assert!(result.is_some());
-    assert_relative_eq!(RADIUS, result.unwrap().start_pos.z);
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(RADIUS, intersection.start_pos.z);
+    assert_relative_eq!(0.0, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.y);
 }
 
 #[test]
@@ -60,7 +72,11 @@ fn neg_x_axis_ray_into_sphere() {
 
     let result = sphere.intersect(&ray);
     assert!(result.is_some());
-    assert_relative_eq!(-RADIUS, result.unwrap().start_pos.x);
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(-RADIUS, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
 }
 
 #[test]
@@ -74,7 +90,11 @@ fn neg_y_axis_ray_into_sphere() {
 
     let result = sphere.intersect(&ray);
     assert!(result.is_some());
-    assert_relative_eq!(-RADIUS, result.unwrap().start_pos.y);
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(-RADIUS, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
 }
 
 #[test]
@@ -88,5 +108,44 @@ fn neg_z_axis_ray_into_sphere() {
 
     let result = sphere.intersect(&ray);
     assert!(result.is_some());
-    assert_relative_eq!(-RADIUS, result.unwrap().start_pos.z);
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(-RADIUS, intersection.start_pos.z);
+    assert_relative_eq!(0.0, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.y);
+}
+
+#[test]
+fn big_radius_test() {
+    let radius = RADIUS * 100.0;
+    let sphere = Sphere::new(&Vec3::ZERO, radius);
+
+    let ray_origin = Vec3::new(radius + 1.0, 0.0, 0.0);
+    let ray = Ray::new(&ray_origin, &-ray_origin);
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+    let intersection = result.unwrap();
+
+    assert_relative_eq!(radius, intersection.start_pos.x);
+    assert_relative_eq!(0.0, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
+}
+
+#[test]
+fn xy_axis_works() {
+    let sphere = Sphere::new(&Vec3::ZERO, RADIUS);
+
+    let ray_origin = Vec3::new(2.0, 2.0, 0.0);
+    let ray = Ray::new(&ray_origin, &-ray_origin);
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+    let intersection = result.unwrap();
+
+    // The closes point on the unit sphere to the ray_orgin
+    let expected_point = f32::sqrt(2.0) / 2.0;
+    assert_relative_eq!(expected_point, intersection.start_pos.x);
+    assert_relative_eq!(expected_point, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
 }
