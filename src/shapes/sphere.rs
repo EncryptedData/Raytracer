@@ -10,7 +10,7 @@ pub struct Sphere {
 }
 
 impl Sphere {
-    fn new(center: &Vec3, radius: f32) -> Self {
+    pub fn new(center: &Vec3, radius: f32) -> Self {
         Sphere {
             center: center.clone(),
             radius
@@ -28,7 +28,7 @@ impl Shape for Sphere {
 
     fn intersect(&self, ray: &Ray) -> Option<Intersection> {
         // Get a vector pointing to the center of the Sphere from the ray
-        let L = ray.get_point() - self.center;
+        let L = self.center - ray.get_point();
 
         // How much of the ray is pointing towards the Sphere
         let tca = L.dot(ray.get_direction().clone());
