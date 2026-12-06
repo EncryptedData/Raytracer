@@ -5,7 +5,6 @@ use raytracer::shapes::shape::Shape;
 use raytracer::shapes::sphere::Sphere;
 
 const RADIUS: f32 = 1.0;
-const TWO: f32 = 2.0;
 
 #[test]
 fn x_axis_ray_into_sphere() {
@@ -148,4 +147,45 @@ fn xy_axis_works() {
     assert_relative_eq!(expected_point, intersection.start_pos.x);
     assert_relative_eq!(expected_point, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+}
+
+#[test]
+fn neg_xy_axis_works() {
+    let sphere = Sphere::new(&Vec3::ZERO, RADIUS);
+
+    let ray_origin = Vec3::new(-2.0, -2.0, 0.0);
+    let ray = Ray::new(&ray_origin, &-ray_origin);
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+    let intersection = result.unwrap();
+
+    // The closes point on the unit sphere to the ray_orgin
+    let expected_point = -f32::sqrt(2.0) / 2.0;
+    assert_relative_eq!(expected_point, intersection.start_pos.x);
+    assert_relative_eq!(expected_point, intersection.start_pos.y);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
+}
+
+#[test]
+fn off_axis_align_works() {
+    let sphere_position = Vec3::new(-1.1, -2.2, -3.3);
+    let sphere = Sphere::new(&sphere_position, RADIUS);
+
+    let ray_origin = sphere_position + Vec3::new(2.0, 0.0, 0.0);
+    let ray = Ray::new(&ray_origin, &(sphere_position - ray_origin));
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+
+    let intersection = result.unwrap();
+    let expected_intersection_point = sphere_position + Vec3::new(1.0, 0.0, 0.0);
+
+    assert_relative_eq!(intersection.start_pos.x, expected_intersection_point.x);
+    assert_relative_eq!(intersection.start_pos.y, expected_intersection_point.y);
+    assert_relative_eq!(intersection.start_pos.z, expected_intersection_point.z);
+
+    assert_relative_eq!(intersection.end_pos.x, expected_intersection_point.x - (RADIUS * 2.0));
+    assert_relative_eq!(intersection.end_pos.y, expected_intersection_point.y);
+    assert_relative_eq!(intersection.end_pos.z, expected_intersection_point.z);
 }
