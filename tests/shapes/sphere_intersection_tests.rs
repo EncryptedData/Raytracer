@@ -22,6 +22,10 @@ fn x_axis_ray_into_sphere() {
     assert_relative_eq!(RADIUS, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-RADIUS, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.y);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
@@ -40,6 +44,10 @@ fn y_axis_ray_into_sphere() {
     assert_relative_eq!(RADIUS, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-RADIUS, intersection.end_pos.y);
+    assert_relative_eq!(0.0, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
@@ -58,6 +66,10 @@ fn z_axis_ray_into_sphere() {
     assert_relative_eq!(RADIUS, intersection.start_pos.z);
     assert_relative_eq!(0.0, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.y);
+
+    assert_relative_eq!(-RADIUS, intersection.end_pos.z);
+    assert_relative_eq!(0.0, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.y);
 }
 
 #[test]
@@ -76,6 +88,10 @@ fn neg_x_axis_ray_into_sphere() {
     assert_relative_eq!(-RADIUS, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(RADIUS, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.y);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
@@ -94,6 +110,10 @@ fn neg_y_axis_ray_into_sphere() {
     assert_relative_eq!(-RADIUS, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(RADIUS, intersection.end_pos.y);
+    assert_relative_eq!(0.0, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
@@ -112,6 +132,10 @@ fn neg_z_axis_ray_into_sphere() {
     assert_relative_eq!(-RADIUS, intersection.start_pos.z);
     assert_relative_eq!(0.0, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.y);
+
+    assert_relative_eq!(RADIUS, intersection.end_pos.z);
+    assert_relative_eq!(0.0, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.y);
 }
 
 #[test]
@@ -129,6 +153,10 @@ fn big_radius_test() {
     assert_relative_eq!(radius, intersection.start_pos.x);
     assert_relative_eq!(0.0, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-radius, intersection.end_pos.x);
+    assert_relative_eq!(0.0, intersection.end_pos.y);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
@@ -147,6 +175,10 @@ fn xy_axis_works() {
     assert_relative_eq!(expected_point, intersection.start_pos.x);
     assert_relative_eq!(expected_point, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-expected_point, intersection.end_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(-expected_point, intersection.end_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
@@ -165,6 +197,10 @@ fn neg_xy_axis_works() {
     assert_relative_eq!(expected_point, intersection.start_pos.x);
     assert_relative_eq!(expected_point, intersection.start_pos.y);
     assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-expected_point, intersection.end_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(-expected_point, intersection.end_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
 }
 
 #[test]
