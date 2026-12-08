@@ -6,4 +6,6 @@ pub trait Shape {
     fn get_aabb(&self) -> AABB;
 
     fn intersect(&self, ray: &Ray) -> Option<Intersection>;
+    
+    fn is_finite_shape(&self) -> bool;
 }

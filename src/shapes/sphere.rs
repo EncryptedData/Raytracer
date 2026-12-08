@@ -69,4 +69,8 @@ impl Shape for Sphere {
             end_normal
         })
     }
+
+    fn is_finite_shape(&self) -> bool {
+        self.center.is_finite() && self.radius.is_finite()
+    }
 }
