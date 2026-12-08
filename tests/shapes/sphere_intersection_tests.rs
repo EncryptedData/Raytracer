@@ -26,6 +26,14 @@ fn x_axis_ray_into_sphere() {
     assert_relative_eq!(-RADIUS, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.y);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(1.0, intersection.start_normal.x);
+    assert_relative_eq!(0.0, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-1.0, intersection.end_normal.x);
+    assert_relative_eq!(0.0, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -48,6 +56,14 @@ fn y_axis_ray_into_sphere() {
     assert_relative_eq!(-RADIUS, intersection.end_pos.y);
     assert_relative_eq!(0.0, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(0.0, intersection.start_normal.x);
+    assert_relative_eq!(1.0, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(0.0, intersection.end_normal.x);
+    assert_relative_eq!(-1.0, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -70,6 +86,14 @@ fn z_axis_ray_into_sphere() {
     assert_relative_eq!(-RADIUS, intersection.end_pos.z);
     assert_relative_eq!(0.0, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.y);
+
+    assert_relative_eq!(0.0, intersection.start_normal.x);
+    assert_relative_eq!(0.0, intersection.start_normal.y);
+    assert_relative_eq!(1.0, intersection.start_normal.z);
+
+    assert_relative_eq!(0.0, intersection.end_normal.x);
+    assert_relative_eq!(0.0, intersection.end_normal.y);
+    assert_relative_eq!(-1.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -92,6 +116,14 @@ fn neg_x_axis_ray_into_sphere() {
     assert_relative_eq!(RADIUS, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.y);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(-1.0, intersection.start_normal.x);
+    assert_relative_eq!(0.0, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(1.0, intersection.end_normal.x);
+    assert_relative_eq!(0.0, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -114,6 +146,14 @@ fn neg_y_axis_ray_into_sphere() {
     assert_relative_eq!(RADIUS, intersection.end_pos.y);
     assert_relative_eq!(0.0, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(0.0, intersection.start_normal.x);
+    assert_relative_eq!(-1.0, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(0.0, intersection.end_normal.x);
+    assert_relative_eq!(1.0, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -136,6 +176,14 @@ fn neg_z_axis_ray_into_sphere() {
     assert_relative_eq!(RADIUS, intersection.end_pos.z);
     assert_relative_eq!(0.0, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.y);
+
+    assert_relative_eq!(0.0, intersection.start_normal.x);
+    assert_relative_eq!(0.0, intersection.start_normal.y);
+    assert_relative_eq!(-1.0, intersection.start_normal.z);
+
+    assert_relative_eq!(0.0, intersection.end_normal.x);
+    assert_relative_eq!(0.0, intersection.end_normal.y);
+    assert_relative_eq!(1.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -157,6 +205,14 @@ fn big_radius_test() {
     assert_relative_eq!(-radius, intersection.end_pos.x);
     assert_relative_eq!(0.0, intersection.end_pos.y);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(1.0, intersection.start_normal.x);
+    assert_relative_eq!(0.0, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-1.0, intersection.end_normal.x);
+    assert_relative_eq!(0.0, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -179,6 +235,14 @@ fn xy_axis_works() {
     assert_relative_eq!(-expected_point, intersection.end_pos.x, epsilon = 1.0e-6);
     assert_relative_eq!(-expected_point, intersection.end_pos.y, epsilon = 1.0e-6);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(expected_point, intersection.start_normal.x);
+    assert_relative_eq!(expected_point, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-expected_point, intersection.end_normal.x);
+    assert_relative_eq!(-expected_point, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -201,6 +265,14 @@ fn neg_xy_axis_works() {
     assert_relative_eq!(-expected_point, intersection.end_pos.x, epsilon = 1.0e-6);
     assert_relative_eq!(-expected_point, intersection.end_pos.y, epsilon = 1.0e-6);
     assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(expected_point, intersection.start_normal.x);
+    assert_relative_eq!(expected_point, intersection.start_normal.y);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-expected_point, intersection.end_normal.x);
+    assert_relative_eq!(-expected_point, intersection.end_normal.y);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }
 
 #[test]
@@ -224,4 +296,120 @@ fn off_axis_align_works() {
     assert_relative_eq!(intersection.end_pos.x, expected_intersection_point.x - (RADIUS * 2.0));
     assert_relative_eq!(intersection.end_pos.y, expected_intersection_point.y);
     assert_relative_eq!(intersection.end_pos.z, expected_intersection_point.z);
+
+    assert_relative_eq!(intersection.start_normal.x, 1.0);
+    assert_relative_eq!(intersection.start_normal.y, 0.0);
+    assert_relative_eq!(intersection.start_normal.z, 0.0);
+
+    assert_relative_eq!(intersection.end_normal.x, -1.0);
+    assert_relative_eq!(intersection.end_normal.y, 0.0);
+    assert_relative_eq!(intersection.end_normal.z, 0.0);
+}
+
+#[test]
+fn glancing_hit_at_45_degrees() {
+    let sphere = Sphere::new(&Vec3::ZERO, RADIUS);
+
+    // Offset the ray above the center by cos(angle) so it grazes the side of
+    // the sphere at a 45 degree angle off the surface instead of head on
+    let angle = f32::to_radians(45.0);
+    let ray_origin = Vec3::new(2.0, f32::cos(angle), 0.0);
+    let ray = Ray::new(&ray_origin, &Vec3::new(-1.0, 0.0, 0.0));
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+    let intersection = result.unwrap();
+
+    // The ray enters at (sin, cos, 0) on the unit circle and exits mirrored
+    // across the y axis at (-sin, cos, 0)
+    let expected_x = f32::sin(angle);
+    let expected_y = f32::cos(angle);
+
+    assert_relative_eq!(expected_x, intersection.start_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.start_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-expected_x, intersection.end_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.end_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(expected_x, intersection.start_normal.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.start_normal.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-expected_x, intersection.end_normal.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.end_normal.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
+}
+
+#[test]
+fn glancing_hit_at_30_degrees() {
+    let sphere = Sphere::new(&Vec3::ZERO, RADIUS);
+
+    // Offset the ray above the center by cos(angle) so it grazes the side of
+    // the sphere at a 30 degree angle off the surface instead of head on
+    let angle = f32::to_radians(30.0);
+    let ray_origin = Vec3::new(2.0, f32::cos(angle), 0.0);
+    let ray = Ray::new(&ray_origin, &Vec3::new(-1.0, 0.0, 0.0));
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+    let intersection = result.unwrap();
+
+    // The ray enters at (sin, cos, 0) on the unit circle and exits mirrored
+    // across the y axis at (-sin, cos, 0)
+    let expected_x = f32::sin(angle);
+    let expected_y = f32::cos(angle);
+
+    assert_relative_eq!(expected_x, intersection.start_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.start_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-expected_x, intersection.end_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.end_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(expected_x, intersection.start_normal.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.start_normal.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-expected_x, intersection.end_normal.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.end_normal.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
+}
+
+#[test]
+fn glancing_hit_at_15_degrees() {
+    let sphere = Sphere::new(&Vec3::ZERO, RADIUS);
+
+    // Offset the ray above the center by cos(angle) so it grazes the side of
+    // the sphere at a 15 degree angle off the surface instead of head on
+    let angle = f32::to_radians(15.0);
+    let ray_origin = Vec3::new(2.0, f32::cos(angle), 0.0);
+    let ray = Ray::new(&ray_origin, &Vec3::new(-1.0, 0.0, 0.0));
+
+    let result = sphere.intersect(&ray);
+    assert!(result.is_some());
+    let intersection = result.unwrap();
+
+    // The ray enters at (sin, cos, 0) on the unit circle and exits mirrored
+    // across the y axis at (-sin, cos, 0)
+    let expected_x = f32::sin(angle);
+    let expected_y = f32::cos(angle);
+
+    assert_relative_eq!(expected_x, intersection.start_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.start_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.start_pos.z);
+
+    assert_relative_eq!(-expected_x, intersection.end_pos.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.end_pos.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_pos.z);
+
+    assert_relative_eq!(expected_x, intersection.start_normal.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.start_normal.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.start_normal.z);
+
+    assert_relative_eq!(-expected_x, intersection.end_normal.x, epsilon = 1.0e-6);
+    assert_relative_eq!(expected_y, intersection.end_normal.y, epsilon = 1.0e-6);
+    assert_relative_eq!(0.0, intersection.end_normal.z);
 }

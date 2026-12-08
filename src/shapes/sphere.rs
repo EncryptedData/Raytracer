@@ -56,9 +56,15 @@ impl Shape for Sphere {
         let p0 = ray.get_point_on_ray(t0);
         let p1 = ray.get_point_on_ray(t1);
 
+        // Calculate the normals of the intersection.
+        let start_normal = (p0 - self.center).normalize();
+        let end_normal = (p1 - self.center).normalize();
+
         Some(Intersection{
             start_pos: p0,
-            end_pos: p1
+            start_normal,
+            end_pos: p1,
+            end_normal
         })
     }
 }
