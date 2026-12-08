@@ -7,13 +7,15 @@ use crate::shapes::shape::Shape;
 pub struct Sphere {
     center: Vec3,
     radius: f32,
+    radius_squared: f32,
 }
 
 impl Sphere {
     pub fn new(center: &Vec3, radius: f32) -> Self {
         Sphere {
             center: center.clone(),
-            radius
+            radius,
+            radius_squared: radius * radius,
         }
     }
 }
@@ -49,7 +51,7 @@ impl Shape for Sphere {
         }
 
         // Calculate where we intersect the Sphere
-        let thc = f32::sqrt((self.radius * self.radius) - (d * d));
+        let thc = f32::sqrt(self.radius_squared - (d * d));
         let t0 = tca - thc;
         let t1 = tca + thc;
 
